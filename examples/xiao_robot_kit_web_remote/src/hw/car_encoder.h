@@ -7,7 +7,7 @@
  *   M1 A = D3  (GPIO4)   M1 B = D14 (GPIO41)
  *   M2 A = D17 (GPIO13)  M2 B = D10 (GPIO9)
  *
- * 7200 counts per output revolution = 12 PPR x 4 (quadrature) x 150 (gearbox).
+ * 4848 counts per output revolution = 12 PPR x 4 (quadrature) x 101 (gearbox).
  *
  * The ISRs only decode and add; everything else runs in update(). Speed is
  * measured over a fixed window, timed by the hardware heartbeat, so it does not
@@ -39,7 +39,7 @@
  * fix (serial key 1), not a convention flip. Do not touch this pair to cure a
  * one-wheel symptom; see car_motor.h. */
 
-#define ENC_CPR        7200.0f    /* counts per output revolution */
+#define ENC_CPR        4848.0f    /* counts per output revolution */
 #define ENC_WINDOW_MS  50         /* speed measurement window */
 
 /* One encoder channel: the ISR owns count/state, the class reads them. */
